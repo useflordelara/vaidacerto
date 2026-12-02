@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flor de Lara | T-shirts Femininas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #FDF6F7;
+      --bg-soft: #F9E6EA;
+      --bg-card: #FFFFFF;
+      --gold: #C59B48;
+      --gold-dark: #A67E32;
+      --rose-accent: #D98A9C;
+      --text-main: #3A2A2E;
+      --text-muted: #7C666B;
+      --border: #EED5DC;
+      --shadow: 0 10px 28px rgba(197, 155, 72, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 92px;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Topo / Barra de anúncio */
+    .top-bar {
+      background: linear-gradient(90deg, #F5DCE2, #F9E6EA, #F5DCE2);
+      color: var(--text-main);
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Cabeçalho */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253, 246, 247, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-title span {
+      color: var(--gold);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-outline {
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      color: var(--gold-dark);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .cart-btn {
+      position: relative;
+      background: var(--gold);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(197, 155, 72, 0.28);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: #FFFFFF;
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 0.75rem;
+      min-width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 5px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      margin: 22px auto 12px;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F9E6EA 100%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: #FFFFFF;
+      border: 1px solid var(--gold);
+      color: var(--gold-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      max-width: 560px;
+      margin: 0 auto 22px;
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 12px 24px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(197, 155, 72, 0.25);
+      transition: background 0.2s ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--gold-dark);
+    }
+
+    /* Filtros */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: 1.9rem;
+      color: var(--text-main);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-pill.active,
+    .filter-pill:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    /* Grade de produtos */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .product-visual {
+      height: 210px;
+      background: linear-gradient(145deg, #F9E6EA, #FDF6F7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #FFFFFF;
+      color: var(--gold-dark);
+      border: 1px solid var(--gold);
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .shirt-illustration {
+      width: 96px;
+      height: 96px;
+      color: var(--rose-accent);
+    }
+
+    .product-visual-caption {
+      margin-top: 8px;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .product-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-dark);
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .product-desc {
+      font-size: 0.83rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .product-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .sizes-label {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .sizes-row {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .size-btn {
+      flex: 1;
+      padding: 6px 0;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      color: var(--text-main);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .size-btn.selected {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    .add-btn {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #FFFFFF;
+    }
+
+    /* Diferenciais */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .info-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .info-card h3 {
+      font-size: 1.3rem;
+      color: var(--gold-dark);
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal / Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(58, 42, 46, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 16px;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      width: 100%;
+      max-width: 460px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 45px rgba(58, 42, 46, 0.22);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-header h3 {
+      font-size: 1.6rem;
+    }
+
+    .close-btn {
+      background: var(--bg-soft);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text-main);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cart-item-info strong {
+      display: block;
+      font-size: 0.92rem;
+    }
+
+    .cart-item-info span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-group {
+      margin-top: 14px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--text-muted);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-page);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin: 18px 0;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .whatsapp-submit {
+      width: 100%;
+      background: var(--gold);
+      color: #FFFFFF;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(197, 155, 72, 0.28);
+    }
+
+    .whatsapp-submit:hover {
+      background: var(--gold-dark);
+    }
+
+    table.size-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+
+    table.size-table th,
+    table.size-table td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: center;
+    }
+
+    table.size-table th {
+      background: var(--bg-soft);
+      color: var(--text-main);
+    }
+
+    /* Barra flutuante mobile */
+    .floating-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 520px;
+      background: var(--text-main);
+      color: #FFFFFF;
+      padding: 12px 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 12px 28px rgba(58, 42, 46, 0.28);
+      z-index: 45;
+    }
+
+    .floating-bar button {
+      background: var(--gold);
+      color: #FFFFFF;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 10px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    footer a {
+      color: var(--gold-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ✨ Enviamos para todo o Brasil • Atendimento direto pelo WhatsApp (42) 99926-9941
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-title">Flor de Lara <span>| T-shirts</span></div>
+        <div class="brand-sub">Moda Feminina &amp; Essenciais</div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-outline" onclick="toggleSizeModal(true)">Guia de Medidas</button>
+        <button class="cart-btn" onclick="toggleCartModal(true)">
+          Sacola <span class="cart-badge" id="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="hero-tag">Coleção Essencial</span>
+      <h1>O básico nada básico que transforma o seu look</h1>
+      <p>T-shirts femininas com tecido macio, caimento impecável e detalhes delicados para acompanhar você todos os dias.</p>
+      <a href="#catalogo" class="hero-cta">Ver Catálogo de T-shirts</a>
+    </div>
+  </section>
+
+  <main class="container" id="catalogo">
+    <div class="section-head">
+      <h2>Nossas T-shirts</h2>
+      <div class="filters" id="filters">
+        <button class="filter-pill active" data-filter="todos">Todas</button>
+        <button class="filter-pill" data-filter="basicas">Básicas</button>
+        <button class="filter-pill" data-filter="estampadas">Estampadas</button>
+        <button class="filter-pill" data-filter="oversized">Oversized</button>
+      </div>
+    </div>
+
+    <div class="products-grid" id="products-grid"></div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Algodão Macio</h3>
+        <p>Tecido confortável, respirável e com toque suave na pele para usar o dia todo.</p>
+      </div>
+      <div class="info-card">
+        <h3>Caimento Perfeito</h3>
+        <p>Modelagem pensada para valorizar todos os corpos com leveza e versatilidade.</p>
+      </div>
+      <div class="info-card">
+        <h3>Pedido Fácil</h3>
+        <p>Monte sua sacola aqui no site e finalize direto no nosso WhatsApp com atendimento rápido.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>Flor de Lara | T-shirts</strong> • Instagram: <a href="https://instagram.com/useflordelara" target="_blank">@useflordelara</a></p>
+    <p style="margin-top:4px;">Dúvidas? <a href="https://wa.me/5542999269941?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Flor%20de%20Lara%20%7C%20T-shirts%20e%20gostaria%20de%20tirar%20uma%20d%C3%BAvida." target="_blank">Fale conosco no WhatsApp (42) 99926-9941</a></p>
+  </footer>
+
+  <!-- Barra Flutuante -->
+  <div class="floating-bar">
+    <span id="floating-summary" style="font-size:0.84rem;">Sua sacola está vazia</span>
+    <button onclick="toggleCartModal(true)">Ver Sacola</button>
+  </div>
+
+  <!-- Modal Sacola -->
+  <div class="overlay" id="cart-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Sua Sacola</h3>
+        <button class="close-btn" onclick="toggleCartModal(false)">✕</button>
+      </div>
+      <div id="cart-items"></div>
+      <div id="cart-footer" style="display:none;">
+        <div class="input-group">
+          <label for="customer-name">Seu nome (para agilizar o atendimento)</label>
+          <input type="text" id="customer-name" placeholder="Ex.: Ana Paula" />
+        </div>
+        <div class="cart-total">
+          <span>Total estimado</span>
+          <span id="cart-total-value">R$ 0,00</span>
+        </div>
+        <button class="whatsapp-submit" onclick="checkoutWhatsApp()">
+          Finalizar Pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Guia de Medidas -->
+  <div class="overlay" id="size-modal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Guia de Medidas</h3>
+        <button class="close-btn" onclick="toggleSizeModal(false)">✕</button>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted);">Medidas aproximadas da peça fora do corpo (em centímetros):</p>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Tamanho</th>
+            <th>Busto (Largura)</th>
+            <th>Comprimento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>P</strong></td><td>46 cm</td><td>60 cm</td></tr>
+          <tr><td><strong>M</strong></td><td>48 cm</td><td>62 cm</td></tr>
+          <tr><td><strong>G</strong></td><td>51 cm</td><td>64 cm</td></tr>
+          <tr><td><strong>GG</strong></td><td>54 cm</td><td>66 cm</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:0.78rem; color:var(--text-muted); margin-top:12px;">* Para modelos Oversized, a modelagem é propositalmente mais soltinha.</p>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "5542999269941";
+
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "T-shirt Essencial Algodão",
+        category: "basicas",
+        categoryLabel: "Básica Premium",
+        badge: "Mais Vendida",
+        price: 59.90,
+        desc: "Gola redonda clássica em algodão macio. Aquela peça coringa que combina com tudo.",
+        sizes: ["P", "M", "G", "GG"]
+      },
+      {
+        id: 2,
+        name: "T-shirt Delicada Floral",
+        category: "estampadas",
+        categoryLabel: "Estampada",
+        badge: "Novidade",
+        price: 69.90,
+        desc: "Estampa minimalista exclusiva com toque suave e acabamento delicado.",
+        sizes: ["P", "M", "G", "GG"]
+      },
+      {
+        id: 3,
+        name: "T-shirt Oversized Confort",
+        category: "oversized",
+        categoryLabel: "Oversized",
+        badge: "Tendência",
+        price: 74.90,
+        desc: "Modelagem ampla, moderna e super confortável para looks despojados ou elegantes.",
+        sizes: ["P", "M", "G", "GG"]
+      },
+      {
+        id: 4,
+        name: "T-shirt Gola V Suave",
+        category: "basicas",
+        categoryLabel: "Básica",
+        badge: "Essencial",
+        price: 64.90,
+        desc: "Decote V que alonga a silhueta com caimento leve e toque acetinado.",
+        sizes: ["P", "M", "G", "GG"]
+      }
+    ];
+
+    const selectedSizes = {};
+    PRODUCTS.forEach(p => selectedSizes[p.id] = "M");
+
+    let cart = [];
+    let currentFilter = "todos";
+
+    function formatBRL(value) {
+      return value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const filtered = currentFilter === "todos"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === currentFilter);
+
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card">
+          <div class="product-visual">
+            <span class="product-badge">${product.badge}</span>
+            <svg class="shirt-illustration" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M22 10 L10 18 L15 28 L21 25 L21 54 L43 54 L43 25 L49 28 L54 18 L42 10 C39 15 25 15 22 10 Z" fill="#FFFFFF" stroke="#C59B48"/>
+              <path d="M24 12 C27 16 37 16 40 12" stroke="#D98A9C" stroke-linecap="round"/>
+            </svg>
+            <span class="product-visual-caption">Foto ilustrativa • Substituir pela foto real</span>
+          </div>
+          <div class="product-body">
+            <div class="product-category">${product.categoryLabel}</div>
+            <h3 class="product-name">${product.name}</h3>
+            <p class="product-desc">${product.desc}</p>
+            <div class="product-price">${formatBRL(product.price)}</div>
+            <span class="sizes-label">Escolha o tamanho:</span>
+            <div class="sizes-row">
+              ${product.sizes.map(size => `
+                <button
+                  type="button"
+                  class="size-btn ${selectedSizes[product.id] === size ? "selected" : ""}"
+                  onclick="selectSize(${product.id}, '${size}')"
+                >${size}</button>
+              `).join("")}
+            </div>
+            <button type="button" class="add-btn" onclick="addToCart(${product.id})">
+              + Adicionar à Sacola
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function selectSize(productId, size) {
+      selectedSizes[productId] = size;
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      const size = selectedSizes[productId];
+      const existing = cart.find(item => item.id === productId && item.size === size);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          size,
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(index, delta) {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalValue = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      document.getElementById("cart-count").textContent = totalItems;
+      document.getElementById("floating-summary").textContent = totalItems === 0
+        ? "Sua sacola está vazia"
+        : `${totalItems} ${totalItems === 1 ? "peça" : "peças"} • ${formatBRL(totalValue)}`;
+
+      const itemsContainer = document.getElementById("cart-items");
+      const footer = document.getElementById("cart-footer");
+
+      if (cart.length === 0) {
+        itemsContainer.innerHTML = `<p style="text-align:center; color:var(--text-muted); padding:24px 0;">Você ainda não adicionou nenhuma t-shirt na sacola.</p>`;
+        footer.style.display = "none";
+        return;
+      }
+
+      footer.style.display = "block";
+      document.getElementById("cart-total-value").textContent = formatBRL(totalValue);
+
+      itemsContainer.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div class="cart-item-info">
+            <strong>${item.name}</strong>
+            <span>Tamanho: ${item.size} • ${formatBRL(item.price)} cada</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return;
+      const customerName = document.getElementById("customer-name").value.trim();
+      const totalValue = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
+
+      let lines = [
+        "Olá! Gostaria de fazer um pedido na *Flor de Lara | T-shirts* ✨",
+        ""
+      ];
+
+      if (customerName) {
+        lines.push(`*Cliente:* ${customerName}`);
+        lines.push("");
+      }
+
+      lines.push("*Itens escolhidos:*");
+      cart.forEach(item => {
+        lines.push(`• ${item.qty}x ${item.name} (Tam: ${item.size}) — ${formatBRL(item.price * item.qty)}`);
+      });
+
+      lines.push("");
+      lines.push(`*Total:* ${formatBRL(totalValue)}`);
+      lines.push("");
+      lines.push("Poderia me confirmar a disponibilidade e o valor do frete?");
+
+      const message = encodeURIComponent(lines.join("
+"));
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+    }
+
+    function toggleCartModal(open) {
+      document.getElementById("cart-modal").classList.toggle("open", open);
+    }
+
+    function toggleSizeModal(open) {
+      document.getElementById("size-modal").classList.toggle("open", open);
+    }
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderProducts();
+      });
+    });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
